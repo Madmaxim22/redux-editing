@@ -1,5 +1,11 @@
 import type { RootState } from './types'
 
+/**
+ * Возвращает список услуг, отсортированный по текущим настройкам UI.
+ *
+ * @param state Глобальное состояние приложения.
+ * @returns Отсортированный массив услуг.
+ */
 export const selectSortedServices = (state: RootState) => {
   const { field, order } = state.ui.sort
   const factor = order === 'asc' ? 1 : -1

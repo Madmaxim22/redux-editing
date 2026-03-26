@@ -2,6 +2,9 @@ import { OPEN_CONFIRM, CLOSE_CONFIRM, SET_SORT } from './actions'
 import type { openConfirm, closeConfirm, setSort } from './actions'
 import type { ConfirmIntent, SortField, SortOrder } from './types'
 
+/**
+ * Состояние UI: модалка подтверждения и параметры сортировки.
+ */
 type UiState = {
   confirm: {
     isOpen: boolean
@@ -15,6 +18,9 @@ type UiState = {
   }
 }
 
+/**
+ * Начальное состояние UI-среза.
+ */
 const initialState: UiState = {
   confirm: {
     isOpen: false,
@@ -28,10 +34,20 @@ const initialState: UiState = {
   },
 }
 
-type UiAction = ReturnType<typeof openConfirm> 
-  | ReturnType<typeof closeConfirm> 
+/**
+ * Допустимые action-объекты для uiReducer.
+ */
+type UiAction = ReturnType<typeof openConfirm>
+  | ReturnType<typeof closeConfirm>
   | ReturnType<typeof setSort>
 
+/**
+ * Редьюсер UI-состояния приложения.
+ *
+ * @param state Текущее состояние UI-среза.
+ * @param action Действие, изменяющее UI.
+ * @returns Новое состояние UI.
+ */
 export function uiReducer(state = initialState, action: UiAction): UiState {
   switch (action.type) {
     case OPEN_CONFIRM:

@@ -4,6 +4,11 @@ import { selectSortedServices } from '../store/selectors'
 import type { RootState } from '../store/types'
 import { setSort } from '../store/actions'
 
+/**
+ * Отображает список услуг с управлением сортировкой и действиями редактирования/удаления.
+ *
+ * @returns React-компонент списка услуг.
+ */
 export default function EditingList() {
   const dispatch = useDispatch()
   const items = useSelector(selectSortedServices)
