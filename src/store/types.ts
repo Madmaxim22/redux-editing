@@ -9,6 +9,9 @@ export type ConfirmIntent =
   | { type: 'clearAll' }
   | null
 
+export type SortField = 'name' | 'price'
+export type SortOrder = 'asc' | 'desc'
+
 export interface RootState {
   services: {
     items: Service[]
@@ -28,6 +31,10 @@ export interface RootState {
       title: string
       message: string
       intent: ConfirmIntent
+    }
+    sort: {
+      field: SortField
+      order: SortOrder
     }
   }
 }

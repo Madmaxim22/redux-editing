@@ -1,6 +1,6 @@
-import { OPEN_CONFIRM, CLOSE_CONFIRM } from './actions'
-import type { openConfirm, closeConfirm } from './actions'
-import type { ConfirmIntent } from './types'
+import { OPEN_CONFIRM, CLOSE_CONFIRM, SET_SORT } from './actions'
+import type { openConfirm, closeConfirm, setSort } from './actions'
+import type { ConfirmIntent, SortField, SortOrder } from './types'
 
 type UiState = {
   confirm: {
@@ -8,6 +8,10 @@ type UiState = {
     title: string
     message: string
     intent: ConfirmIntent
+  }
+  sort: {
+    field: SortField
+    order: SortOrder
   }
 }
 
@@ -18,9 +22,15 @@ const initialState: UiState = {
     message: '',
     intent: null,
   },
+  sort: {
+    field: 'name',
+    order: 'asc',
+  },
 }
 
-type UiAction = ReturnType<typeof openConfirm> | ReturnType<typeof closeConfirm>
+type UiAction = ReturnType<typeof openConfirm> 
+  | ReturnType<typeof closeConfirm> 
+  | ReturnType<typeof setSort>
 
 export function uiReducer(state = initialState, action: UiAction): UiState {
   switch (action.type) {
@@ -44,6 +54,12 @@ export function uiReducer(state = initialState, action: UiAction): UiState {
           message: '',
           intent: null,
         },
+      }
+
+    case SET_SORT:
+      return {
+        ...state,
+        sort: action.payload,
       }
 
     default:

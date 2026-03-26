@@ -14,6 +14,11 @@ export const SET_VALIDATION_ERROR = 'SET_VALIDATION_ERROR' as const
 export const OPEN_CONFIRM = 'OPEN_CONFIRM' as const
 export const CLOSE_CONFIRM = 'CLOSE_CONFIRM' as const
 
+export const SET_SORT = 'SET_SORT' as const
+
+/**
+ * Actions for form
+ */
 export const addService = (payload: { name: string; price: number }) => ({
    type: ADD_SERVICE, 
    payload 
@@ -30,6 +35,9 @@ export const clearServices = () => ({
    type: CLEAR_SERVICES 
   })
 
+/**
+ * Actions for form
+ */
 export const setFormField = (payload: { field: 'name' | 'price'; value: string }) => ({
    type: SET_FORM_FIELD, 
    payload 
@@ -48,7 +56,10 @@ export const setValidationError = (payload: { field: 'name' | 'price'; error: st
    type: SET_VALIDATION_ERROR, 
    payload 
   })
-  
+
+/**
+ * Actions for confirm
+ */
 export const openConfirm = (payload: { title: string; message: string; intent: ConfirmIntent }) => ({
    type: OPEN_CONFIRM, 
    payload 
@@ -56,3 +67,11 @@ export const openConfirm = (payload: { title: string; message: string; intent: C
 export const closeConfirm = () => ({
    type: CLOSE_CONFIRM 
   })
+
+/**
+ * Actions for sort
+ */
+export const setSort = (payload: { field: 'name' | 'price'; order: 'asc' | 'desc' }) => ({
+   type: SET_SORT,
+   payload,
+})
