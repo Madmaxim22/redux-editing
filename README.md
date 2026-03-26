@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue?logo=github)](https://madmaxim22.github.io/redux-editing/)
 
-Учебный проект на React + Redux с CRUD-логикой для списка услуг: добавление, редактирование, удаление и очистка списка.
+Учебный проект на React + Redux с CRUD-логикой для списка услуг: добавление, редактирование, удаление, сортировка и очистка списка с подтверждением в модальном окне.
 
 ## Возможности
 
@@ -10,6 +10,9 @@
 - Редактирование существующей услуги
 - Удаление отдельной услуги
 - Очистка всего списка
+- Подтверждение опасных действий через модальное окно
+- Сортировка списка по названию и цене (по возрастанию/убыванию)
+- Сохранение данных и параметров UI (сортировка) в `localStorage`
 - Валидация формы:
   - название обязательно и минимум 2 символа;
   - цена обязательна, должна быть числом и больше 0;
@@ -62,14 +65,18 @@ npm run preview
 ```text
 src/
   components/
+    ConfirmModal.tsx     # модальное подтверждение удаления/очистки
     EditingForm.tsx      # форма добавления/редактирования
     EditingList.tsx      # список услуг и действия над элементами
   store/
     actions.ts           # action creators и типы actions
-    servicesReducer.ts   # редьюсер списка услуг
     formReducer.ts       # редьюсер состояния формы и валидации
-    index.ts             # создание Redux store
-    types.ts             # типы состояния
+    index.ts             # создание Redux store + persist в localStorage
+    localStorage.ts      # загрузка/сохранение persisted state
+    selectors.ts         # селекторы для данных и UI
+    servicesReducer.ts   # редьюсер списка услуг
+    uiReducer.ts         # редьюсер UI (модалка и сортировка)
+    types.ts             # типы состояния и действий
   App.tsx
   main.tsx
 ```
