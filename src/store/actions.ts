@@ -1,4 +1,4 @@
-import type { Service } from './types'
+import type { Service, ConfirmIntent } from './types'
 
 export const ADD_SERVICE = 'ADD_SERVICE' as const
 export const UPDATE_SERVICE = 'UPDATE_SERVICE' as const
@@ -10,6 +10,9 @@ export const START_EDITING = 'START_EDITING' as const
 export const CANCEL_EDITING = 'CANCEL_EDITING' as const
 export const CLEAR_FORM = 'CLEAR_FORM' as const
 export const SET_VALIDATION_ERROR = 'SET_VALIDATION_ERROR' as const
+
+export const OPEN_CONFIRM = 'OPEN_CONFIRM' as const
+export const CLOSE_CONFIRM = 'CLOSE_CONFIRM' as const
 
 export const addService = (payload: { name: string; price: number }) => ({
    type: ADD_SERVICE, 
@@ -44,4 +47,12 @@ export const clearForm = () => ({
 export const setValidationError = (payload: { field: 'name' | 'price'; error: string }) => ({
    type: SET_VALIDATION_ERROR, 
    payload 
+  })
+  
+export const openConfirm = (payload: { title: string; message: string; intent: ConfirmIntent }) => ({
+   type: OPEN_CONFIRM, 
+   payload 
+  })
+export const closeConfirm = () => ({
+   type: CLOSE_CONFIRM 
   })

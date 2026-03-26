@@ -4,6 +4,11 @@ export interface Service {
   price: number
 }
 
+export type ConfirmIntent =
+  | { type: 'deleteOne'; id: string }
+  | { type: 'clearAll' }
+  | null
+
 export interface RootState {
   services: {
     items: Service[]
@@ -15,6 +20,14 @@ export interface RootState {
     errors: {
       name?: string
       price?: string
+    }
+  }
+  ui: {
+    confirm: {
+      isOpen: boolean
+      title: string
+      message: string
+      intent: ConfirmIntent
     }
   }
 }
